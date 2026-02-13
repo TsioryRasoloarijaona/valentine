@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notre Histoire ✨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Handlee&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<!-- Background hearts canvas -->
+<canvas id="hearts"></canvas>
+
+<!-- Music -->
+<audio id="bgm" loop>
+  <source src="assets/Efa Voatondro.mp3" type="audio/mpeg" />
+</audio>
+
+<header class="hero section">
+  <div class="hero-content reveal">
+    <p class="kicker">Un petit film interactif</p>
+    <h1>Notre Histoire</h1>
+    <p class="sub">Scroll doucement… chaque scène est pour toi ❤️ , clique juste en dessous pour activer la musique</p>
+
+    <div class="hero-actions">
+      <button id="startBtn" class="btn">Start</button>
+      <button id="musicBtn" class="btn btn-ghost">♫ Music: Off</button>
+    </div>
+  </div>
+  <div class="hint">↓ Scroll</div>
+</header>
+
+<main>
+  <!-- Scene 1: Timeline -->
+  <section class="section" id="timeline">
+    <div class="container">
+      <h2 class="reveal">Notre Histoire</h2>
+      <p class="reveal muted">Scroll doucement pour revivre nos moments...</p>
+
+      <div class="timeline-vertical">
+        <!-- 2015 - Première rencontre -->
+        <div class="timeline-item reveal" data-mood="love">
+          <div class="timeline-dot">💫</div>
+          <div class="timeline-date">2015</div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">👀✨</div>
+            <h3>Première Rencontre</h3>
+            <p>Le destin nous a fait croiser nos chemins... et depuis, plus rien n'a été pareil.</p>
+            <span class="meta">Le début de tout</span>
+          </div>
+        </div>
+
+        <!-- 18 Nov 2019 - Premier baiser -->
+        <div class="timeline-item reveal" data-mood="kiss">
+          <div class="timeline-dot">💋</div>
+          <div class="timeline-date">18 Nov 2019</div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">💋💕</div>
+            <h3>Premier Baiser</h3>
+            <p>Ce moment magique où nos lèvres se sont rencontrées pour la première fois...</p>
+            <span class="meta">Un moment gravé à jamais</span>
+          </div>
+        </div>
+
+        <!-- 19 Nov 2019 - Anniversaire couple -->
+        <div class="timeline-item reveal" data-mood="celebrate">
+          <div class="timeline-dot">💍</div>
+          <div class="timeline-date">19 Nov 2019</div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">💑❤️</div>
+            <h3>Notre Couple Est Né</h3>
+            <p>Le jour où on a officiellement dit "oui" à notre amour. Notre anniversaire.</p>
+            <span class="meta">Le plus beau jour</span>
+          </div>
+        </div>
+
+        <!-- 2022 - Moment de douleur -->
+        <div class="timeline-item reveal" data-mood="sad">
+          <div class="timeline-dot">💔</div>
+          <div class="timeline-date">2022</div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">😢💔</div>
+            <h3>Moment de Douleur</h3>
+            <p>La rupture... Une période sombre où on s'est perdus. Mais parfois, il faut tomber pour mieux se relever.</p>
+            <span class="meta">L'épreuve</span>
+          </div>
+        </div>
+
+        <!-- Aujourd'hui - Ensemble -->
+        <div class="timeline-item reveal" data-mood="together">
+          <div class="timeline-dot">💖</div>
+          <div class="timeline-date">Aujourd'hui</div>
+          <div class="timeline-card">
+            <div class="timeline-emoji">🥰💪❤️</div>
+            <h3>Plus Forts Que Jamais</h3>
+            <p>Nous sommes encore ensemble. Plus forts, plus sages, plus amoureux. Notre amour a survécu à tout.</p>
+            <span class="meta">14 Février 2026 • Pour toujours</span>
+          </div>
+        </div>
+
+        <!-- Ligne de la timeline -->
+        <div class="timeline-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 2: Gallery -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="reveal">Nos photos</h2>
+      <p class="reveal muted">Passe la souris / touche pour un petit effet.</p>
+
+      <div class="grid">
+        <div class="photo reveal" data-effect="birds" style="--img:url('assets/p1.jpeg')">
+          <span class="fx"></span>
+        </div>
+        <div class="photo reveal" data-effect="flowers" style="--img:url('assets/p2.jpeg')">
+          <span class="fx"></span>
+        </div>
+        <div class="photo reveal" data-effect="bigheart" style="--img:url('assets/p3.jpeg')">
+          <span class="fx"></span>
+        </div>
+        <div class="photo reveal" data-effect="kisses" style="--img:url('assets/p4.jpeg')">
+          <span class="fx"></span>
+        </div>
+        <div class="photo reveal" data-effect="sparkles" style="--img:url('assets/p5.jpeg')">
+          <span class="fx"></span>
+        </div>
+        <div class="photo reveal" data-effect="mix" style="--img:url('assets/p6.jpeg')">
+          <span class="fx"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 3: Letter (Envelope) -->
+  <section class="section" id="letter">
+    <div class="container">
+      <h2 class="reveal">Une lettre</h2>
+
+      <div class="envelope-wrap reveal">
+        <div class="envelope" id="envelope" aria-label="Ouvrir l'enveloppe">
+          <div class="env-back"></div>
+
+          <!-- Dust layer (spark particles) -->
+          <div class="env-dust" id="envDust"></div>
+
+          <div class="env-letter">
+            <div class="paper">
+              <p id="typeText" class="type"></p>
+              <p class="signature">— Ton développeur préféré 😄</p>
+            </div>
+          </div>
+
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+        </div>
+
+        <p class="env-hint muted" id="envHint">Clique sur l’enveloppe pour l’ouvrir 💌</p>
+      </div>
+    </div>
+  </section>
+
+<!-- Scene 4: Final -->
+  <section class="section final" id="final">
+    <div class="container reveal">
+      <h2>Happy Valentine's Day ❤️</h2>
+      <p class="muted">Pour toi, avec tout mon amour.</p>
+      <button id="messageBtn" class="btn">Un petit message 💌</button>
+    </div>
+  </section>
+
+  <!-- Overlay fumée rose + toast -->
+  <div class="smoke-overlay" id="smokeOverlay">
+    <div class="smoke-particles" id="smokeParticles"></div>
+    <div class="message-toast" id="messageToast">
+      <span class="toast-emoji">💖</span>
+      <p class="toast-text">Merci d'être dans ma vie</p>
+      <span class="toast-heart">❤️</span>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Fait avec ❤️ et un peu de magie.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
